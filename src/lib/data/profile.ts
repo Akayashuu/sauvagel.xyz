@@ -140,6 +140,16 @@ export const projectMeta: ProjectMeta[] = [
     image: "/projects/naht.webp",
   },
   {
+    slug: "gewebe",
+    since: "2026",
+    visibility: "public",
+    license: "MIT",
+    tech: ["Java", "TypeScript", "Bun", "Minecraft", "Fabric"],
+    alsoUses: ["Gradle", "Preact", "GitHub Actions"],
+    link: "https://github.com/Akayashuu/gewebe",
+    image: "/projects/gewebe.webp",
+  },
+  {
     slug: "imagebank",
     since: "2026",
     visibility: "public",

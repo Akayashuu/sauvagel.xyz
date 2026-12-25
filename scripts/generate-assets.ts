@@ -106,14 +106,14 @@ mkdirSync(`${SCRATCH}/svg`, { recursive: true });
 mkdirSync("static/og", { recursive: true });
 
 writeFileSync("static/logo.svg", mark(""));
-writeFileSync("static/favicon.svg", ICON);
+writeFileSync("src/lib/assets/favicon.svg", ICON);
 for (const [size, out] of [
-  [32, "favicon.png"],
-  [180, "icon-180.png"],
-  [192, "icon-192.png"],
-  [512, "icon-512.png"],
+  [32, "src/lib/assets/favicon.png"],
+  [180, "src/lib/assets/icon-180.png"],
+  [192, "static/icon-192.png"],
+  [512, "static/icon-512.png"],
 ] as const) {
-  render(ICON, `static/${out}`, ["--width", String(size), "--height", String(size)]);
+  render(ICON, out, ["--width", String(size), "--height", String(size)]);
 }
 
 render(card("Léo Sauvage", fr.profile.title), "static/og/home.png");

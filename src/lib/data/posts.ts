@@ -1,20 +1,17 @@
 
-import type { Diagram } from "./profile";
-import type { PostIcon } from "./post-icons";
+import type { Diagram } from "./architectures.ts";
 
 export type Block =
   | { t: "p"; text: string }
-  | { t: "h"; text: string; icon?: PostIcon }
-
-  | { t: "tldr"; items: { icon: PostIcon; title: string; text: string }[] }
-
-  | { t: "facts"; items: { icon: PostIcon; value: string; label: string }[] }
+  | { t: "h"; text: string }
+  | { t: "tldr"; items: { title: string; text: string }[] }
+  | { t: "facts"; items: { value: string; label: string }[] }
   | {
       t: "compare";
-      items: { icon: PostIcon; label: string; before: string; after: string; delta: string }[];
+      items: { label: string; before: string; after: string; delta: string }[];
     }
   | { t: "list"; items: string[] }
-  | { t: "stats"; items: { icon?: PostIcon; value: string; label: string; note?: string }[] }
+  | { t: "stats"; items: { value: string; label: string; note?: string }[] }
   | { t: "table"; head: string[]; rows: string[][] }
   | {
       t: "people";
@@ -32,13 +29,12 @@ export type Block =
       t: "timeline";
       items: { date: string; title: string; text: string; tone?: "revert" | "ship" }[];
     }
-
   | {
       t: "bars";
       caption?: string;
       items: { label: string; value: number; display: string; note?: string }[];
     }
-  | { t: "note"; text: string; icon?: PostIcon }
+  | { t: "note"; text: string }
   | { t: "image"; src: string; alt: string; caption: string; width: number; height: number }
   | { t: "code"; lang: string; text: string };
 
@@ -92,38 +88,32 @@ const enderbotGateway: Post = {
         t: "tldr",
         items: [
           {
-            icon: "boxes",
             title: "Un process au lieu de seize",
             text: "Le client Discord passe de discord.js, un process Node par shard, à un binaire Go qui tient les seize shards à lui seul.",
           },
           {
-            icon: "network",
             title: "Le contrat de fil n'a pas bougé",
             text: "Mêmes messages protobuf, mêmes clés Redis, mêmes métriques : le cœur applicatif tourne sans une ligne modifiée.",
           },
           {
-            icon: "memory",
             title: "2,2 Go de RSS expliqués",
             text: "Des caches sans plafond retenaient environ 2,7 Go par jour, et une métrique à 40 295 s ne mesurait qu'un sleep attendu par erreur.",
           },
           {
-            icon: "rollback",
             title: "Un retour arrière utilisé pour de vrai",
             text: "La bascule du 9 août a été annulée le jour même. Sept jours de correctifs plus tard, le client JS a pu être supprimé.",
           },
           {
-            icon: "rocket",
             title: "Un étage de build en moins",
             text: "Le cœur n'est plus empaqueté : Bun exécute les sources, et le bundle de 2962 modules disparaît avec ses quatre bundlers.",
           },
           {
-            icon: "flask",
             title: "Une CI qui teste enfin",
             text: "Le monorepo n'avait aucun job de test. Il en a deux, et 4196 tests passent à l'identique sous le nouveau runtime.",
           },
         ],
       },
-      { t: "h", text: "Qui a fait quoi", icon: "split" },
+      { t: "h", text: "Qui a fait quoi" },
       {
         t: "p",
         text: "Le travail décrit ici s'est joué à deux, sur deux terrains nettement séparés. La passerelle est entièrement l'œuvre d'EnderSpirit : le constat de départ, la proposition de repartir sur du Go, le choix de la bibliothèque, l'écriture du module, la bascule en production et jusqu'à la suppression du client JS. Je n'ai pas écrit une ligne du Go dont parle cet article, je le raconte depuis l'autre bout du monorepo. De mon côté j'ai pris le cœur : son runtime, sa mesure en production et les correctifs qui en sortent.",
@@ -149,7 +139,7 @@ const enderbotGateway: Post = {
           },
         ],
       },
-      { t: "h", text: "Pourquoi sortir discord.js", icon: "boxes" },
+      { t: "h", text: "Pourquoi sortir discord.js" },
       {
         t: "p",
         text: "Le raisonnement est celui d'EnderSpirit, qui tenait la passerelle et voyait la facture de près. Un process par shard, c'est un cache mémoire par shard, un heap par shard et un watchdog maison pour relancer ceux qui décrochent. À seize shards, la facture mémoire du client rivalisait avec celle du cœur alors qu'il ne fait que du relais. Le calcul métier vit ailleurs, donc la passerelle n'avait aucune raison de rester dans le même langage que lui.",
@@ -161,15 +151,15 @@ const enderbotGateway: Post = {
       {
         t: "facts",
         items: [
-          { icon: "file", value: "126", label: "fichiers Go" },
-          { icon: "layers", value: "30 257", label: "lignes écrites" },
-          { icon: "flask", value: "94 %", label: "de couverture" },
-          { icon: "server", value: "16", label: "shards, un seul process" },
-          { icon: "clock", value: "~90 s", label: "de démarrage à froid" },
-          { icon: "shield", value: "0", label: "ligne changée dans le cœur" },
+          { value: "126", label: "fichiers Go" },
+          { value: "30 257", label: "lignes écrites" },
+          { value: "94 %", label: "de couverture" },
+          { value: "16", label: "shards, un seul process" },
+          { value: "~90 s", label: "de démarrage à froid" },
+          { value: "0", label: "ligne changée dans le cœur" },
         ],
       },
-      { t: "h", text: "Le contrat de fil comme point fixe", icon: "network" },
+      { t: "h", text: "Le contrat de fil comme point fixe" },
       {
         t: "p",
         text: "La règle qu'il s'est fixée, et qui a rendu la réécriture tenable : ne rien changer de ce qui traverse le réseau. Les mêmes messages protobuf sur les files client-to-core et core-to-client-{shardId}, les mêmes clés Redis status-discord-*, les mêmes métriques enderbot_discord_*. Le cœur tourne sans une ligne modifiée, et les tableaux de bord Grafana continuent d'afficher les mêmes séries.",
@@ -225,10 +215,9 @@ const enderbotGateway: Post = {
       },
       {
         t: "note",
-        icon: "network",
         text: "Un contrat sérialisé stable, c'est ce qui transforme une réécriture en remplacement de pièce plutôt qu'en refonte : les deux clients peuvent tourner en parallèle et se relayer sans que le reste du système sache lequel répond.",
       },
-      { t: "h", text: "La parité se joue sur le comportement, pas sur l'API", icon: "shield" },
+      { t: "h", text: "La parité se joue sur le comportement, pas sur l'API" },
       {
         t: "p",
         text: "La partie longue n'a pas été de reproduire les appels, mais les habitudes de discord.js. Elles ont occupé une journée entière de correctifs, le 11 août, tous signés EnderSpirit. Une bibliothèque de ce calibre transporte des décisions non écrites, et chacune se paie en bug de production si on ne la rejoue pas :",
@@ -248,7 +237,7 @@ const enderbotGateway: Post = {
         t: "p",
         text: "Les paquets faits main sont montés à 94 % de couverture, et une revue adversariale dédiée a servi à chercher les écarts de parité restants plutôt qu'à relire du style.",
       },
-      { t: "h", text: "Bascule, retour arrière, bascule", icon: "rollback" },
+      { t: "h", text: "Bascule, retour arrière, bascule" },
       {
         t: "p",
         text: "Le passage en production n'a pas été un interrupteur, et il a été piloté du même côté que le reste de la passerelle. Les deux clients ont tourné en double, pilotés par un drapeau Redis discord-client-active, avec un mode veille froide des deux côtés : le process boote passif, sonde le drapeau toutes les deux secondes, et l'activation recrée entièrement le client disgo. Fermer un client disgo bloque ses seaux REST et la réouverture devient impossible, donc on le reconstruit.",
@@ -323,7 +312,7 @@ const enderbotGateway: Post = {
         t: "p",
         text: "Depuis, un échec d'activation fait sortir le process, et Docker le relance.",
       },
-      { t: "h", text: "Pourquoi Bun, et ce que le passage a cassé", icon: "rocket" },
+      { t: "h", text: "Pourquoi Bun, et ce que le passage a cassé" },
       {
         t: "p",
         text: "Pendant qu'EnderSpirit refaisait la passerelle, j'ai attaqué le runtime du cœur. La raison n'est pas la mode, c'est une couche entière devenue inutile : le cœur était livré en bundle esbuild, un dist/out.js de 2962 modules reconstruit à chaque changement, et trois autres bundlers vivaient à côté pour la CLI de scrap, l'export du wiki et fakecord. Bun lit le TypeScript directement, donc tout cet étage disparaît. Une trace d'erreur pointe de nouveau un fichier source plutôt qu'une ligne dans un bundle.",
@@ -331,12 +320,12 @@ const enderbotGateway: Post = {
       {
         t: "facts",
         items: [
-          { icon: "layers", value: "2962", label: "modules dans le bundle supprimé" },
-          { icon: "package", value: "4", label: "bundlers retirés" },
-          { icon: "flask", value: "4196", label: "tests, identiques à Node" },
-          { icon: "shield", value: "7 j", label: "de quarantaine sur les dépendances" },
-          { icon: "container", value: "0", label: "Node dans les images" },
-          { icon: "git", value: "2", label: "jobs de test qui n'existaient pas" },
+          { value: "2962", label: "modules dans le bundle supprimé" },
+          { value: "4", label: "bundlers retirés" },
+          { value: "4196", label: "tests, identiques à Node" },
+          { value: "7 j", label: "de quarantaine sur les dépendances" },
+          { value: "0", label: "Node dans les images" },
+          { value: "2", label: "jobs de test qui n'existaient pas" },
         ],
       },
       {
@@ -363,10 +352,9 @@ const enderbotGateway: Post = {
       },
       {
         t: "note",
-        icon: "scale",
         text: "Tout ne migre pas pour autant. sharp reste : Bun.Image ne sait redimensionner qu'en fill ou inside, sans composition ni accès aux pixels bruts ni décodage multi-frame, donc ni le compositing animé du summon ni l'extraction de frames de GIF ne s'y expriment. Le trafic Redis applicatif, lui, est bien passé sur le client natif de Bun, qui parle RESP sans traverser la couche de compatibilité node:net.",
       },
-      { t: "h", text: "Ce que disaient réellement les métriques", icon: "gauge" },
+      { t: "h", text: "Ce que disaient réellement les métriques" },
       {
         t: "p",
         text: "Une fois la passerelle stabilisée, c'est mon terrain qui passe à la question. J'ai profilé le cœur en production plutôt que de deviner. Relevé sur une fenêtre de 4993 secondes d'uptime :",
@@ -374,9 +362,9 @@ const enderbotGateway: Post = {
       {
         t: "stats",
         items: [
-          { icon: "memory", value: "2,2 Go", label: "RSS", note: "heap 903 Mo" },
-          { icon: "timer", value: "352 ms", label: "lag event loop max", note: "p99 11,8 ms" },
-          { icon: "cpu", value: "21 %", label: "d'un cœur CPU", note: "1061 s sur 4993 s" },
+          { value: "2,2 Go", label: "RSS", note: "heap 903 Mo" },
+          { value: "352 ms", label: "lag event loop max", note: "p99 11,8 ms" },
+          { value: "21 %", label: "d'un cœur CPU", note: "1061 s sur 4993 s" },
         ],
       },
       {
@@ -394,7 +382,7 @@ const enderbotGateway: Post = {
         ],
       },
 
-      { t: "h", text: "Ce qui a été corrigé", icon: "zap" },
+      { t: "h", text: "Ce qui a été corrigé" },
       {
         t: "p",
         text: "Les 40 295 secondes de guildMemberInformationUpdate n'étaient pas du travail : le handler RabbitMQ attendait un debounce de trente secondes qui existait « au cas où d'autres informations arrivent ». Le rafraîchissement part désormais sans être attendu, ses erreurs journalisées, et la métrique se referme tout de suite.",
@@ -418,14 +406,14 @@ const enderbotGateway: Post = {
           "les quantiles de latence Redis relabellisés par opération, avec des buckets qui commencent sous la milliseconde au lieu de cinq",
         ],
       },
-      { t: "h", text: "Vingt crons pour une seule seconde", icon: "timer" },
+      { t: "h", text: "Vingt crons pour une seule seconde" },
       {
         t: "facts",
         items: [
-          { icon: "repeat", value: "44", label: "tâches planifiées" },
-          { icon: "warn", value: "20", label: "sur la même seconde" },
-          { icon: "shield", value: "3", label: "protégées de la ré-entrance" },
-          { icon: "clock", value: "3,5 s", label: "sur 5,5 s de démarrage" },
+          { value: "44", label: "tâches planifiées" },
+          { value: "20", label: "sur la même seconde" },
+          { value: "3", label: "protégées de la ré-entrance" },
+          { value: "3,5 s", label: "sur 5,5 s de démarrage" },
         ],
       },
       {
@@ -478,7 +466,7 @@ const enderbotGateway: Post = {
         t: "p",
         text: "Autre boucle qui n'additionnait que des allers-retours réseau : le balayage de démarrage parcourait les 141 structures une par une, chacune avec son verrou Redis et sa transaction. Il pesait 3,5 s sur les 5,5 s qui séparent le lancement du process de la mise en service du serveur web.",
       },
-      { t: "h", text: "Le poids des images", icon: "container" },
+      { t: "h", text: "Le poids des images" },
       {
         t: "p",
         text: "Pendant que je faisais passer le monorepo sous Bun, EnderSpirit s'attaquait aux images Docker : base slim, installations filtrées par service, séparation build et runtime, polices Noto dégraissées. Puis les deux couches qui coûtaient le plus cher. Un chown -R des node_modules vivait dans son propre RUN, ce qui fait réécrire chaque fichier dans une nouvelle couche : le node_modules existait deux fois dans l'image. Bun installe par ailleurs les deux variantes libc des binaires natifs alors que l'image est glibc.",
@@ -486,9 +474,9 @@ const enderbotGateway: Post = {
       {
         t: "compare",
         items: [
-          { icon: "container", label: "enderbot-core", before: "2,59 Go", after: "1,44 Go", delta: "-44 %" },
-          { icon: "container", label: "enderbot-web-dev", before: "1,6 Go", after: "899 Mo", delta: "-44 %" },
-          { icon: "container", label: "enderbot-web-preview", before: "898 Mo", after: "851 Mo", delta: "-5 %" },
+          { label: "enderbot-core", before: "2,59 Go", after: "1,44 Go", delta: "-44 %" },
+          { label: "enderbot-web-dev", before: "1,6 Go", after: "899 Mo", delta: "-44 %" },
+          { label: "enderbot-web-preview", before: "898 Mo", after: "851 Mo", delta: "-5 %" },
         ],
       },
 
@@ -499,13 +487,13 @@ const enderbotGateway: Post = {
       {
         t: "facts",
         items: [
-          { icon: "zap", value: "7×", label: "vérification de types plus rapide" },
-          { icon: "rocket", value: "2×", label: "build du site plus rapide" },
-          { icon: "package", value: "45", label: "dépendances mortes retirées" },
-          { icon: "down", value: "3678", label: "défauts de lint résorbés" },
+          { value: "7×", label: "vérification de types plus rapide" },
+          { value: "2×", label: "build du site plus rapide" },
+          { value: "45", label: "dépendances mortes retirées" },
+          { value: "3678", label: "défauts de lint résorbés" },
         ],
       },
-      { t: "h", text: "Ce que la production a mesuré", icon: "gauge" },
+      { t: "h", text: "Ce que la production a mesuré" },
       {
         t: "p",
         text: "Les chiffres précédents viennent d'un profil ponctuel. Le Prometheus de production garde quinze jours, ce qui couvre exactement les trois bascules : la passerelle Go qui prend les quinze shards le 13 août, la suppression du client JS le 16, et le passage à Bun dans la nuit du 22. La charge n'a pas bougé sur la fenêtre, environ 15 490 serveurs Discord, donc l'avant et l'après se comparent honnêtement.",
@@ -513,15 +501,14 @@ const enderbotGateway: Post = {
       {
         t: "compare",
         items: [
-          { icon: "boxes", label: "processus de passerelle", before: "16", after: "1", delta: "un seul" },
-          { icon: "memory", label: "mémoire résidente passerelle", before: "4,3 à 9,0 Go", after: "1,0 à 1,6 Go", delta: "4x moins" },
-          { icon: "server", label: "mémoire de la machine", before: "10 à 16 Go", after: "7,5 à 10,7 Go", delta: "plafond tenu" },
-          { icon: "network", label: "latence WebSocket Discord", before: "106 ms", after: "106 ms", delta: "inchangée" },
+          { label: "processus de passerelle", before: "16", after: "1", delta: "un seul" },
+          { label: "mémoire résidente passerelle", before: "4,3 à 9,0 Go", after: "1,0 à 1,6 Go", delta: "4x moins" },
+          { label: "mémoire de la machine", before: "10 à 16 Go", after: "7,5 à 10,7 Go", delta: "plafond tenu" },
+          { label: "latence WebSocket Discord", before: "106 ms", after: "106 ms", delta: "inchangée" },
         ],
       },
       {
         t: "note",
-        icon: "cpu",
         text: "Le gain n'est pas gratuit. Le CPU de la machine est monté d'environ 8 % à environ 13 % : un processus Go qui tient tout le cache travaille en continu là où seize processus Node se partageaient un état découpé. La ressource contrainte était la mémoire, pas le CPU, donc l'échange valait le coup.",
       },
       {
@@ -531,10 +518,10 @@ const enderbotGateway: Post = {
       {
         t: "compare",
         items: [
-          { icon: "memory", label: "RSS du cœur", before: "4,5 à 5,7 Go", after: "2,4 à 3,8 Go", delta: "40 % de moins" },
-          { icon: "timer", label: "lag event loop p99", before: "11 à 16 ms", after: "6 à 9 ms", delta: "divisé par deux" },
-          { icon: "gauge", label: "p95 des commandes", before: "1,94 s", after: "1,44 s", delta: "500 ms" },
-          { icon: "cpu", label: "CPU du cœur", before: "0,33 cœur", after: "0,35 cœur", delta: "stable" },
+          { label: "RSS du cœur", before: "4,5 à 5,7 Go", after: "2,4 à 3,8 Go", delta: "40 % de moins" },
+          { label: "lag event loop p99", before: "11 à 16 ms", after: "6 à 9 ms", delta: "divisé par deux" },
+          { label: "p95 des commandes", before: "1,94 s", after: "1,44 s", delta: "500 ms" },
+          { label: "CPU du cœur", before: "0,33 cœur", after: "0,35 cœur", delta: "stable" },
         ],
       },
       {
@@ -542,7 +529,7 @@ const enderbotGateway: Post = {
         text: "Le p95 des commandes reste haut, et c'est attendu : il inclut les allers et retours vers Discord ainsi que les attentes volontaires de certains handlers. Ce qui compte, c'est que la même charge passe maintenant avec deux gigaoctets de moins et un event loop deux fois plus calme.",
       },
 
-      { t: "h", text: "Ce qui reste", icon: "activity" },
+      { t: "h", text: "Ce qui reste" },
       {
         t: "p",
         text: "read guild à 762 secondes cumulées est le prochain gros morceau : la lecture charge systématiquement salons, rôles et emojis, même quand l'appelant ne veut que le préfixe ou la langue. Un chemin « guilde nue » demande de trier les appelants un par un. buttonClick à 1587 ms est une métrique agrégée sur tous les boutons : il faut d'abord la labelliser par customId pour savoir lesquels sont lents.",
@@ -574,38 +561,32 @@ const enderbotGateway: Post = {
         t: "tldr",
         items: [
           {
-            icon: "boxes",
             title: "One process instead of sixteen",
             text: "The Discord client goes from discord.js, one Node process per shard, to a Go binary holding all sixteen shards on its own.",
           },
           {
-            icon: "network",
             title: "The wire contract never moved",
             text: "Same protobuf messages, same Redis keys, same metrics: the application core runs with not a single line changed.",
           },
           {
-            icon: "memory",
             title: "2.2 GB of RSS accounted for",
             text: "Unbounded caches were retaining about 2.7 GB a day, and a metric reading 40,295 s was only measuring an awaited sleep.",
           },
           {
-            icon: "rollback",
             title: "A rollback that was actually used",
             text: "The 9 August switch was undone the same day. Seven days of fixes later, the JS client could be deleted.",
           },
           {
-            icon: "rocket",
             title: "One build stage fewer",
             text: "The core is no longer bundled: Bun runs the sources, and the 2962 module bundle goes away with its four bundlers.",
           },
           {
-            icon: "flask",
             title: "CI that finally tests",
             text: "The monorepo had no test job at all. It now has two, and 4196 tests pass unchanged on the new runtime.",
           },
         ],
       },
-      { t: "h", text: "Who did what", icon: "split" },
+      { t: "h", text: "Who did what" },
       {
         t: "p",
         text: "The work described here happened between two people, on two clearly separated fronts. The gateway is entirely EnderSpirit's work: the initial diagnosis, the proposal to start over in Go, the choice of library, writing the module, the production cutover, all the way to deleting the JS client. I did not write a line of the Go this article talks about, I am telling it from the other end of the monorepo. My side was the core: its runtime, its measurement in production and the fixes that came out of it.",
@@ -631,7 +612,7 @@ const enderbotGateway: Post = {
           },
         ],
       },
-      { t: "h", text: "Why discord.js had to go", icon: "boxes" },
+      { t: "h", text: "Why discord.js had to go" },
       {
         t: "p",
         text: "The reasoning is EnderSpirit's, coming from the person holding the gateway and watching the bill up close. One process per shard means one memory cache per shard, one heap per shard, and a homegrown watchdog to respawn the ones that drop. At sixteen shards, the client's memory bill rivalled the core's while doing nothing but relaying. The game logic lives elsewhere, so the gateway had no reason to stay in the same language as it.",
@@ -643,15 +624,15 @@ const enderbotGateway: Post = {
       {
         t: "facts",
         items: [
-          { icon: "file", value: "126", label: "Go files" },
-          { icon: "layers", value: "30,257", label: "lines written" },
-          { icon: "flask", value: "94%", label: "test coverage" },
-          { icon: "server", value: "16", label: "shards, one process" },
-          { icon: "clock", value: "~90 s", label: "cold start" },
-          { icon: "shield", value: "0", label: "lines changed in the core" },
+          { value: "126", label: "Go files" },
+          { value: "30,257", label: "lines written" },
+          { value: "94%", label: "test coverage" },
+          { value: "16", label: "shards, one process" },
+          { value: "~90 s", label: "cold start" },
+          { value: "0", label: "lines changed in the core" },
         ],
       },
-      { t: "h", text: "The wire contract as the fixed point", icon: "network" },
+      { t: "h", text: "The wire contract as the fixed point" },
       {
         t: "p",
         text: "The rule he set himself, and what made the rewrite tractable: change nothing that crosses the network. Same protobuf messages on the client-to-core and core-to-client-{shardId} queues, same status-discord-* Redis keys, same enderbot_discord_* metrics. The core runs with not a single line changed, and the Grafana dashboards keep plotting the same series.",
@@ -707,10 +688,9 @@ const enderbotGateway: Post = {
       },
       {
         t: "note",
-        icon: "network",
         text: "A stable serialized contract is what turns a rewrite into a part swap rather than an overhaul: both clients can run side by side and hand over without the rest of the system knowing which one answered.",
       },
-      { t: "h", text: "Parity is about behaviour, not the API", icon: "shield" },
+      { t: "h", text: "Parity is about behaviour, not the API" },
       {
         t: "p",
         text: "The long part was not reproducing the calls, it was reproducing discord.js habits. They took up a full day of fixes on 11 August, every one of them signed EnderSpirit. A library that size carries unwritten decisions, and every one of them costs a production bug if you fail to replay it:",
@@ -730,7 +710,7 @@ const enderbotGateway: Post = {
         t: "p",
         text: "The hand-written packages were brought to 94% coverage, and a dedicated adversarial review was spent hunting remaining parity gaps rather than reviewing style.",
       },
-      { t: "h", text: "Switch, roll back, switch", icon: "rollback" },
+      { t: "h", text: "Switch, roll back, switch" },
       {
         t: "p",
         text: "Going to production was not a single switch, and it was driven from the same side as the rest of the gateway. Both clients ran side by side, driven by a discord-client-active Redis flag, with cold standby on both sides: the process boots passive, polls the flag every two seconds, and activation recreates the disgo client entirely. Closing a disgo client deadlocks its REST buckets and reopening becomes impossible, so it gets rebuilt instead.",
@@ -805,7 +785,7 @@ const enderbotGateway: Post = {
         t: "p",
         text: "Since then, a failed activation exits the process and Docker restarts it.",
       },
-      { t: "h", text: "Why Bun, and what the move broke", icon: "rocket" },
+      { t: "h", text: "Why Bun, and what the move broke" },
       {
         t: "p",
         text: "While EnderSpirit was redoing the gateway, I went after the core's runtime. The reason was not fashion, it was a whole layer that had stopped earning its keep: the core shipped as an esbuild bundle, a dist/out.js of 2962 modules rebuilt on every change, with three more bundlers living alongside it for the scrap CLI, the wiki export and fakecord. Bun reads TypeScript directly, so that entire stage disappears. A stack trace points at a source file again rather than a line inside a bundle.",
@@ -813,12 +793,12 @@ const enderbotGateway: Post = {
       {
         t: "facts",
         items: [
-          { icon: "layers", value: "2962", label: "modules in the deleted bundle" },
-          { icon: "package", value: "4", label: "bundlers removed" },
-          { icon: "flask", value: "4196", label: "tests, same as on Node" },
-          { icon: "shield", value: "7 d", label: "quarantine on dependencies" },
-          { icon: "container", value: "0", label: "Node left in the images" },
-          { icon: "git", value: "2", label: "test jobs that never existed" },
+          { value: "2962", label: "modules in the deleted bundle" },
+          { value: "4", label: "bundlers removed" },
+          { value: "4196", label: "tests, same as on Node" },
+          { value: "7 d", label: "quarantine on dependencies" },
+          { value: "0", label: "Node left in the images" },
+          { value: "2", label: "test jobs that never existed" },
         ],
       },
       {
@@ -845,10 +825,9 @@ const enderbotGateway: Post = {
       },
       {
         t: "note",
-        icon: "scale",
         text: "Not everything migrates. sharp stays: Bun.Image only resizes with fill or inside, with no compositing, no raw pixel access and no multi-frame decoding, so neither the animated summon compositing nor the GIF frame extraction can be expressed with it. Application Redis traffic did move to Bun's native client, which speaks RESP without going through the node:net compatibility layer.",
       },
-      { t: "h", text: "What the metrics actually said", icon: "gauge" },
+      { t: "h", text: "What the metrics actually said" },
       {
         t: "p",
         text: "Once the gateway was stable, my own side came under the microscope. I profiled the core in production instead of guessing. Sampled over a 4993 second uptime window:",
@@ -856,9 +835,9 @@ const enderbotGateway: Post = {
       {
         t: "stats",
         items: [
-          { icon: "memory", value: "2.2 GB", label: "RSS", note: "903 MB heap" },
-          { icon: "timer", value: "352 ms", label: "max event loop lag", note: "p99 11.8 ms" },
-          { icon: "cpu", value: "21%", label: "of one CPU core", note: "1061 s out of 4993 s" },
+          { value: "2.2 GB", label: "RSS", note: "903 MB heap" },
+          { value: "352 ms", label: "max event loop lag", note: "p99 11.8 ms" },
+          { value: "21%", label: "of one CPU core", note: "1061 s out of 4993 s" },
         ],
       },
       {
@@ -876,7 +855,7 @@ const enderbotGateway: Post = {
         ],
       },
 
-      { t: "h", text: "What got fixed", icon: "zap" },
+      { t: "h", text: "What got fixed" },
       {
         t: "p",
         text: "Those 40,295 seconds on guildMemberInformationUpdate were not work: the RabbitMQ handler was awaiting a thirty second debounce that existed in case more information showed up. The refresh now fires without being awaited, with its errors logged, and the metric closes immediately.",
@@ -900,14 +879,14 @@ const enderbotGateway: Post = {
           "Redis latency quantiles relabelled per operation, with buckets starting below the millisecond instead of at five",
         ],
       },
-      { t: "h", text: "Twenty crons on a single second", icon: "timer" },
+      { t: "h", text: "Twenty crons on a single second" },
       {
         t: "facts",
         items: [
-          { icon: "repeat", value: "44", label: "scheduled jobs" },
-          { icon: "warn", value: "20", label: "on the same second" },
-          { icon: "shield", value: "3", label: "guarded against re-entrancy" },
-          { icon: "clock", value: "3.5 s", label: "of a 5.5 s boot" },
+          { value: "44", label: "scheduled jobs" },
+          { value: "20", label: "on the same second" },
+          { value: "3", label: "guarded against re-entrancy" },
+          { value: "3.5 s", label: "of a 5.5 s boot" },
         ],
       },
       {
@@ -960,7 +939,7 @@ const enderbotGateway: Post = {
         t: "p",
         text: "Another loop that only added up round trips: the boot sweep walked all 141 structures one by one, each with its own Redis lock and transaction. It accounted for 3.5 s of the 5.5 s between process launch and the web server accepting traffic.",
       },
-      { t: "h", text: "Image weight", icon: "container" },
+      { t: "h", text: "Image weight" },
       {
         t: "p",
         text: "While I was moving the monorepo onto Bun, EnderSpirit went after the Docker images: slim base, per-service filtered installs, split build and runtime stages, trimmed Noto fonts. Then the two layers that cost the most. A chown -R on node_modules lived in its own RUN, which makes Docker rewrite every file into a new layer: node_modules existed twice in the image. Bun also installs both libc variants of native binaries while the image is glibc.",
@@ -968,9 +947,9 @@ const enderbotGateway: Post = {
       {
         t: "compare",
         items: [
-          { icon: "container", label: "enderbot-core", before: "2.59 GB", after: "1.44 GB", delta: "-44%" },
-          { icon: "container", label: "enderbot-web-dev", before: "1.6 GB", after: "899 MB", delta: "-44%" },
-          { icon: "container", label: "enderbot-web-preview", before: "898 MB", after: "851 MB", delta: "-5%" },
+          { label: "enderbot-core", before: "2.59 GB", after: "1.44 GB", delta: "-44%" },
+          { label: "enderbot-web-dev", before: "1.6 GB", after: "899 MB", delta: "-44%" },
+          { label: "enderbot-web-preview", before: "898 MB", after: "851 MB", delta: "-5%" },
         ],
       },
 
@@ -981,13 +960,13 @@ const enderbotGateway: Post = {
       {
         t: "facts",
         items: [
-          { icon: "zap", value: "7×", label: "faster type checking" },
-          { icon: "rocket", value: "2×", label: "faster site build" },
-          { icon: "package", value: "45", label: "dead dependencies removed" },
-          { icon: "down", value: "3678", label: "lint defects cleared" },
+          { value: "7×", label: "faster type checking" },
+          { value: "2×", label: "faster site build" },
+          { value: "45", label: "dead dependencies removed" },
+          { value: "3678", label: "lint defects cleared" },
         ],
       },
-      { t: "h", text: "What production actually measured", icon: "gauge" },
+      { t: "h", text: "What production actually measured" },
       {
         t: "p",
         text: "The numbers above come from a one off profile. Production Prometheus keeps fifteen days, which covers all three switches: the Go gateway taking the fifteen shards on 13 August, the JS client being deleted on the 16th, and the Bun move overnight on the 22nd. Load stayed flat across that window, roughly 15,490 Discord guilds, so before and after compare honestly.",
@@ -995,15 +974,14 @@ const enderbotGateway: Post = {
       {
         t: "compare",
         items: [
-          { icon: "boxes", label: "gateway processes", before: "16", after: "1", delta: "just one" },
-          { icon: "memory", label: "gateway resident memory", before: "4.3 to 9.0 GB", after: "1.0 to 1.6 GB", delta: "4x less" },
-          { icon: "server", label: "host memory in use", before: "10 to 16 GB", after: "7.5 to 10.7 GB", delta: "ceiling held" },
-          { icon: "network", label: "Discord WebSocket latency", before: "106 ms", after: "106 ms", delta: "unchanged" },
+          { label: "gateway processes", before: "16", after: "1", delta: "just one" },
+          { label: "gateway resident memory", before: "4.3 to 9.0 GB", after: "1.0 to 1.6 GB", delta: "4x less" },
+          { label: "host memory in use", before: "10 to 16 GB", after: "7.5 to 10.7 GB", delta: "ceiling held" },
+          { label: "Discord WebSocket latency", before: "106 ms", after: "106 ms", delta: "unchanged" },
         ],
       },
       {
         t: "note",
-        icon: "cpu",
         text: "The win is not free. Host CPU went from roughly 8% to roughly 13%: one Go process holding the whole cache works continuously where sixteen Node processes each held a slice. Memory was the constrained resource, not CPU, so the trade was worth taking.",
       },
       {
@@ -1013,10 +991,10 @@ const enderbotGateway: Post = {
       {
         t: "compare",
         items: [
-          { icon: "memory", label: "core RSS", before: "4.5 to 5.7 GB", after: "2.4 to 3.8 GB", delta: "40% less" },
-          { icon: "timer", label: "event loop lag p99", before: "11 to 16 ms", after: "6 to 9 ms", delta: "halved" },
-          { icon: "gauge", label: "command p95", before: "1.94 s", after: "1.44 s", delta: "500 ms" },
-          { icon: "cpu", label: "core CPU", before: "0.33 core", after: "0.35 core", delta: "flat" },
+          { label: "core RSS", before: "4.5 to 5.7 GB", after: "2.4 to 3.8 GB", delta: "40% less" },
+          { label: "event loop lag p99", before: "11 to 16 ms", after: "6 to 9 ms", delta: "halved" },
+          { label: "command p95", before: "1.94 s", after: "1.44 s", delta: "500 ms" },
+          { label: "core CPU", before: "0.33 core", after: "0.35 core", delta: "flat" },
         ],
       },
       {
@@ -1024,7 +1002,7 @@ const enderbotGateway: Post = {
         text: "Command p95 is still high, and that is expected: it includes round trips to Discord and the deliberate waits some handlers perform. What matters is that the same load now runs on two gigabytes less memory with an event loop twice as calm.",
       },
 
-      { t: "h", text: "What is left", icon: "activity" },
+      { t: "h", text: "What is left" },
       {
         t: "p",
         text: "read guild at 762 cumulative seconds is the next big one: the read always loads channels, roles and emojis, even when the caller only wants the prefix or the language. A bare guild path means sorting through the callers one by one. buttonClick at 1587 ms is aggregated over every button: it has to be labelled per customId before anyone can tell which ones are slow.",

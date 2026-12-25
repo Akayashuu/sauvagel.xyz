@@ -1,52 +1,34 @@
 export const fr = {
-  nav: {
-    home: "Accueil",
-    about: "À propos",
-    experience: "Expérience",
-    skills: "Compétences",
-    projects: "Projets",
+  home: {
+    project: "Projets",
+    work: "Parcours",
     education: "Formation",
-    travels: "Voyages",
-    contact: "Contact",
+    stack: "Stack, par nombre de projets",
+    families: {
+      languages: "Langages",
+      interfaces: "Interfaces",
+      servers: "Serveurs",
+      data: "Données",
+      operations: "Infrastructure et outils",
+      platforms: "Plateformes",
+    },
     blog: "Blog",
-  },
-  hero: {
-    greeting: "Salut, moi c'est",
-    cta: "Me contacter",
-    scroll: "Scroll",
-  },
-  about: {
-    label: "À propos",
-    title: "En quelques mots",
-    description:
-      "Je fais du web, du mobile, et parfois des trucs juste pour le fun. J'écris surtout du <strong>TypeScript</strong>, du <strong>Go</strong> et du <strong>Rust</strong>, et je câble des <strong>systèmes distribués</strong>, et je suis aussi à l'aise sur un frontend ou pour déployer des containers. Je tiens à la qualité du code (Biome, ESLint, typage strict) et j'aime quand c'est bien structuré.",
-    highlights: [
-      {
-        title: "Backend d'abord",
-        desc: "Go, Bun, message queues, microservices. J'aime la partie invisible",
-      },
-      {
-        title: "Frontend aussi",
-        desc: "Svelte quand je peux, React/Vue quand il faut. Tailwind partout.",
-      },
-      {
-        title: "Mobile & natif",
-        desc: "React Native pour le cross-platform, Kotlin quand il faut du natif Android",
-      },
-      {
-        title: "Side projects",
-        desc: "Bots Discord, un serveur Minecraft, de l'analytics web. J'aime shipper",
-      },
-    ],
+    themesFrom: "Thèmes, tirés de",
+    theme: "Thème",
+    nextTheme: "T thème suivant",
+    site: "Site",
+    code: "Code",
+    sourcePublic: "code public",
+    sourcePrivate: "code privé",
+    since: "depuis",
+    preview: "Aperçu de",
   },
   experience: {
-    label: "Parcours",
-    title: "Où j'ai travaillé",
     items: [
       {
         company: "VSK Studio",
         role: "CEO & Co-fondateur",
-        period: "2025 - Présent",
+        period: "2025 à aujourd'hui",
         description: [
           "CEO et co-fondateur d'un studio de développement web sur-mesure",
           "Sites et applications web modernes pour des clients (React, TypeScript, Docker)",
@@ -57,7 +39,7 @@ export const fr = {
       {
         company: "Green Ideas",
         role: "Full Stack & Mobile / DevOps",
-        period: "2024 - 2025",
+        period: "2024 à 2025",
         description: [
           "Modules PrestaShop custom pour des clients e-commerce",
           "App mobile cross-platform en React Native",
@@ -79,16 +61,7 @@ export const fr = {
       },
     ],
   },
-  skills: {
-    label: "Stack",
-    title: "Ce que j'utilise",
-    usedSingular: "projet publié",
-    usedPlural: "projets publiés",
-    note: "Le compte se calcule sur les projets ci-dessous, pas sur une note que je m'attribue.",
-  },
   projects: {
-    label: "Projets",
-    title: "Ce que j'ai construit",
     items: [
       {
         name: "Enderbot",
@@ -111,13 +84,62 @@ export const fr = {
         },
       },
       {
+        name: "ii-themes",
+        tagline: "29 thèmes animés pour Hyprland",
+        description:
+          "Une commande change tout le bureau illogical-impulse : fond d'écran, barre, panneaux, notifications, verrouillage, terminal et applications. Chaque décor est dessiné en direct par le shell, pixel par pixel, sans vidéo ni image. cryptobar, en Rust, y affiche les cours crypto dans la barre, le terminal et une fenêtre GTK4.",
+        details: {
+          features: [
+            "29 thèmes, chacun avec son paysage, son horloge, ses espaces de travail et ses jauges",
+            "La mémoire dessine le relief, le processeur donne la vitesse, et des personnages passent d'une machine à l'autre",
+            "Décors écrits en QML et en shaders GLSL",
+            "kitty, starship, fuzzel et les applications GTK suivent le thème",
+            "Le kit est compilé dans une copie du shell avant d'être publié : ce qui ne marche pas avec ta version est laissé de côté",
+            "Il se réinstalle après chaque mise à jour d'illogical-impulse, et une commande remet les fichiers d'origine",
+            "cryptobar intégré : cours, courbe et alertes dans la barre, portefeuille en lecture seule, sans clé d'API",
+            "Extensions et thèmes personnels, créés depuis un modèle",
+          ],
+        },
+      },
+      {
+        name: "ShortCrew",
+        tagline: "Réécriture du site, 3 fois plus rapide",
+        description:
+          "La réécriture du site shortcrew.fr, faite pour ShortCrew : mêmes pages, nouvelle base en SvelteKit et TypeScript. Sur mobile, l'image principale s'affiche en 1,3 s au lieu de 4,4 s.",
+        details: {
+          features: [
+            "Mêmes pages et mêmes adresses qu'avant",
+            "Pages prérendues avec SvelteKit",
+            "Site en français et en anglais",
+          ],
+          benchmark: {
+            items: [
+              {
+                label: "Affichage de l'image principale",
+                before: { display: "4,4 s", share: 1.0 },
+                after: { display: "1,3 s", share: 0.3 },
+              },
+              {
+                label: "Poids téléchargé",
+                before: { display: "3,2 Mo", share: 1.0 },
+                after: { display: "0,55 Mo", share: 0.17 },
+              },
+              {
+                label: "Score de performance Lighthouse, sur 100",
+                before: { display: "82", share: 0.82 },
+                after: { display: "99", share: 0.99 },
+              },
+            ],
+            note: "Page d'accueil, Lighthouse mobile en 4G lente simulée, médianes de 7 passages, 23 décembre 2026.",
+          },
+        },
+      },
+      {
         name: "Karamon",
         tagline: "Serveur Minecraft Cobblemon francophone",
         description:
           "Un serveur Minecraft Cobblemon (des Pokémon dans Minecraft) francophone, construit de bout en bout : sept mods Fabric maison en Java par-dessus Cobbleverse, un launcher Electron qui installe tout en un clic, le site karamon.fr avec wiki et boutique, et des services Rust autour du jeu pour l'administration et l'observabilité. Plusieurs mondes : un spawn protégé, un monde ressources remis à zéro chaque nuit et une carte d'aventure permanente de 48 lieux.",
         details: {
-          diagramCaption:
-            "Le CI publie le pack client, le launcher l'installe puis connecte le joueur ; le serveur de jeu et ses outils tournent en Docker Compose.",
           features: [
             "Environ 280 000 lignes de Java réparties en sept mods Fabric et une centaine de modules de gameplay",
             "Menu K : profil, quêtes, battle pass, guildes et territoires, saisons classées, classements et boutique",
@@ -156,8 +178,6 @@ export const fr = {
         description:
           "Une plateforme d'analytics web privacy-friendly et self-hosted, notre alternative à Plausible. Cœur en Go avec ClickHouse pour les events et Postgres pour le relationnel, pipeline d'ingestion NATS JetStream et dashboard SvelteKit. Sans cookies, sans données personnelles, conforme RGPD sans bannière. Le cœur est privé, mais tout l'écosystème (SDK, intégrations framework) est open-source, et un serveur MCP distant en OAuth 2.1 est intégré à l'API.",
         details: {
-          diagramCaption:
-            "Monolithe modulaire : une file durable sépare l'ingestion de l'écriture, et la lecture ne touche jamais le chemin chaud.",
           features: [
             "Privacy by design : pas de cookies, pas de PII, RGPD sans bannière de consentement",
             "Script de tracking < 6 Ko, enrichissement 100 % côté serveur",
@@ -172,30 +192,11 @@ export const fr = {
         },
       },
       {
-        name: "Naht",
-        tagline: "Sync filesystem ↔ Roblox Studio en Rust",
-        description:
-          "Un outil Rust de synchronisation de fichiers pour Roblox Studio : il garde ton code sur le disque et ta session Studio alignés dans les deux sens à la fois, et quand les deux côtés modifient le même script il fait un vrai merge 3-way au lieu d'écraser ton travail. Une alternative repensée à Rojo et Argon, construite autour de leurs modes de défaillance.",
-        details: {
-          features: [
-            "Synchronisation bidirectionnelle au cœur du design : un écrit qui échoue met une voie en pause, ne tue jamais la session",
-            "Vrai merge 3-way avec base persistée ; les conflits non fusionnables sont marqués façon git et gèlent le chemin jusqu'à résolution",
-            "État de dernière synchro persisté en SQLite : restarts et reconnexions re-diffent sans tout réécraser",
-            "Convention plutôt que configuration ; naht init --from-rojo migre un projet existant",
-            "Propriétés non synchronisables (CSG, terrain, MeshId…) détectées et signalées, jamais perdues silencieusement",
-            "Démon localhost + protocole MessagePack, CLI, plugin Studio en Luau",
-            "Site de doc animé en Svelte ; côté Rust couvert par des tests",
-          ],
-        },
-      },
-      {
         name: "Herrscher",
         tagline: "Des flottes d'agents IA qui survivent au redémarrage",
         description:
           "Un démon Go auto-hébergé qui fait tourner des flottes d'agents de code : chaque session est un salon, un agent et son propre worktree git, supervisée et relancée toute seule, avec une mémoire persistante en vault Obsidian relue avant chaque tour. Les agents se délèguent du travail entre eux d'un fournisseur de modèle à l'autre, et se pilotent depuis Discord, depuis le terminal ou depuis ta propre passerelle.",
         details: {
-          diagramCaption:
-            "Hexagonal : contracts est l'autorité, le coeur ne dépend d'aucun bord et les bords ne dépendent d'aucun coeur.",
           features: [
             "Sessions durables : un salon, un agent, un worktree isolé, repris au jeton du backend après un redémarrage",
             "Mémoire persistante en vault Obsidian, partagée par projet et privée par agent, rappelée avant chaque tour",
@@ -210,144 +211,89 @@ export const fr = {
         },
       },
       {
-        name: "Neublox",
-        tagline: "Hub MCP entre l'IA et Roblox Studio",
+        name: "Naht",
+        tagline: "Sync filesystem ↔ Roblox Studio en Rust",
         description:
-          "Une passerelle qui relie un agent IA aux outils de création : l'agent voit Roblox Studio comme un outil, pas comme une fenêtre. Cœur Rust exposé en serveur MCP unifié, application de bureau Tauri qui embarque le daemon, herrscher et naht en sidecars, et un cloud Rust pour l'identité et la facturation à l'usage. Blender est la cible suivante.",
+          "Un outil Rust de synchronisation de fichiers pour Roblox Studio : il garde ton code sur le disque et ta session Studio alignés dans les deux sens à la fois, et quand les deux côtés modifient le même script il fait un vrai merge 3-way au lieu d'écraser ton travail. Une alternative repensée à Rojo et Argon, construite autour de leurs modes de défaillance.",
         details: {
-          diagramCaption:
-            "Studio et l'agent parlent au daemon, l'app s'authentifie auprès du cloud, et seul le cloud parle aux fournisseurs de modèles.",
           features: [
-            "Serveur MCP unifié côté agent, plugin Studio en Luau relié au daemon en HTTP local : une seule surface pour l'IA",
-            "Sync fichiers et Studio par naht, donc la source de vérité reste un dépôt git versionnable",
-            "App Tauri qui navigue et édite le vault markdown de herrscher comme un Obsidian : arbre, rétroliens, recherche, graphe",
-            "Arbre de fichiers, SCM et diff vs HEAD lus du vrai worktree git, coloration Luau par full-moon",
-            "accounts-api en axum : email et mot de passe ou OAuth Discord, GitHub, Google, JWT, rafraîchissement rotatif avec détection de réutilisation, TOTP, appareils révocables",
-            "La passerelle de neublox-accounts s'interpose entre le CLI du client et les fournisseurs amont, et débite le compte au réel",
-            "Build public verrouillé à la compilation : route gateway only, --cmd refusé, échec plutôt que dégradation silencieuse",
-            "Jeton de passerelle émis par runtime, injecté avec sa base URL, jamais persisté ni journalisé",
-            "Publication par notre propre serveur de releases, les binaires fermés composés hors CI pour que leur source n'entre jamais dans un runner",
+            "Synchronisation bidirectionnelle au cœur du design : un écrit qui échoue met une voie en pause, ne tue jamais la session",
+            "Vrai merge 3-way avec base persistée ; les conflits non fusionnables sont marqués façon git et gèlent le chemin jusqu'à résolution",
+            "État de dernière synchro persisté en SQLite : restarts et reconnexions re-diffent sans tout réécraser",
+            "Convention plutôt que configuration ; naht init --from-rojo migre un projet existant",
+            "Propriétés non synchronisables (CSG, MeshId…) détectées et signalées, jamais perdues silencieusement",
+            "Démon localhost + protocole MessagePack, CLI, plugin Studio en Luau",
+            "Site de doc animé en Svelte ; côté Rust couvert par des tests",
           ],
-          ecosystemNote:
-            "Le produit est privé, mais il est assemblé à partir de briques que je publie : le châssis herrscher et le moteur de sync naht.",
         },
       },
       {
-        name: "cryptobar",
-        tagline: "Cours crypto dans la barre, le terminal et le bureau",
+        name: "ImageBank",
+        tagline: "Banque locale d'images générées",
         description:
-          "Un outil Rust qui affiche les cours des cryptomonnaies là où tu regardes déjà : le module de ta barre Quickshell ou Waybar, une courbe braille en plein terminal, et une fenêtre GTK4 pour chercher, suivre et configurer sans ouvrir le fichier de configuration. Sans clé d'API, sans démon, et le cache disque sert les données tant qu'elles sont fraîches, donc la barre peut tiquer toutes les cinq secondes sans lancer une seule requête.",
+          "Chaque image est stockée une seule fois, par son SHA-256, avec la façon dont elle a été faite (générateur, modèle, prompt, seed) et ce qu'on en pense (statut, note, tags). Trois accès sur la même bibliothèque : une ligne de commande, une API HTTP sur socket Unix et un serveur MCP pour que les agents cherchent, ajoutent et trient.",
         details: {
           features: [
-            "Quatre surfaces sur le même binaire : module de barre, panneau, courbe braille dans le terminal, fenêtre GTK4",
-            "Widget Quickshell qui dessine une vraie courbe, sparkline Unicode côté Waybar, scroll pour passer d'une crypto à l'autre",
-            "Sortie JSON complète pour Ags, Eww et les autres : séries normalisées, tendance, alertes et portefeuille en champs séparés",
-            "Portefeuille en lecture seule à partir d'adresses publiques Bitcoin, Ethereum ou Solana, jamais de clé privée",
-            "Alertes de prix par seuil ou par variation, remontées dans la sortie de la barre sans recalcul",
-            "Signal temps réel pour rafraîchir Waybar au scroll, plutôt que d'attendre le prochain intervalle",
-            "Installation scriptée et idempotente qui sauvegarde ce qu'elle modifie et ne touche jamais à la configuration de ta barre",
+            "Stockage par empreinte : une image importée deux fois n'existe qu'une fois",
+            "Générateur, modèle, prompt, seed et paramètres gardés avec chaque image",
+            "Statut, note, tags et commentaire, avec un journal de chaque changement",
+            "Ligne de commande avec sortie JSON pour les scripts",
+            "API HTTP sur un socket Unix réservé à son propriétaire",
+            "Serveur MCP pour chercher, regarder, ajouter et trier depuis un agent",
           ],
         },
       },
     ],
   },
   education: {
-    label: "Études",
-    title: "Où j'ai étudié",
     items: [
       {
-        degree: "Bachelor Développement Web",
-        school: "Efficom | Lille",
-        period: "2024 - 2025",
+        degree: "Bachelor dev web",
+        school: "Efficom, Lille",
+        period: "2024 à 2025",
       },
       {
         degree: "Licence Informatique",
-        school: "Université du Littoral Côte d'Opale | Calais",
-        period: "2023 - 2024",
+        school: "Université du Littoral Côte d'Opale, Calais",
+        period: "2023 à 2024",
       },
       {
         degree: "BTS SIO (SLAM)",
-        school: "Lycée Jean Bart | Dunkerque",
-        period: "2021 - 2023",
+        school: "Lycée Jean Bart, Dunkerque",
+        period: "2021 à 2023",
       },
     ],
   },
-  travels: {
-    label: "Voyages",
-    title: "Villes que j'ai visitées",
-    cities: "villes",
-    tags: {
-      lived: "Habité",
-      studied: "Étudié",
-      worked: "Travaillé",
-      visited: "Visité",
-      layover: "Escale",
-    } as Record<string, string>,
-  },
-  contact: {
-    label: "Contact",
-    title: "On discute ?",
-    subtitle: "Ouvert aux opportunités et aux projets intéressants.",
-    email: "Email",
-    phone: "Téléphone",
-    github: "GitHub",
-    location: "Localisation",
-  },
   projectPage: {
-    back: "Retour aux projets",
-    about: "À propos",
+    benchmark: "Performances",
+    before: "avant",
+    after: "après",
+    license: "Licence",
     features: "Fonctionnalités",
-    techStack: "Stack technique",
-    links: "Liens",
-    github: "GitHub",
-    website: "Site web",
-    livePreview: "Aperçu en direct",
-    openSite: "Ouvrir le site",
+    techStack: "Stack",
     architecture: "Architecture",
-    openSource: "Open source",
-    privateCode: "Code privé",
+    tags: {},
     since: "Depuis",
-    repos: "dépôts",
-    more: "Autres projets",
-    next: "Projet suivant",
-    prev: "Projet précédent",
     ecosystem: "Écosystème open-source",
-    ecosystemNote: "Le cœur est privé, mais tous les SDK et intégrations sont open-source.",
   },
   ui: {
+    notFound: "Cette page n'existe pas.",
     scrollHint: "Faites glisser le schéma pour le parcourir",
     essentials: "L'essentiel",
   },
   blog: {
-    label: "Blog",
     title: "Notes de terrain",
     subtitle:
       "Ce que j'apprends en production : réécritures, profils de performance et décisions qu'il a fallu défaire.",
     back: "Retour au blog",
     minutes: "min de lecture",
-    read: "Lire",
     contents: "Sommaire",
-    all: "Tout",
-    search: "Rechercher",
-    searchPlaceholder: "Titre, sujet, techno",
     project: "Projet",
-    topics: "Sujets",
-    reset: "Tout afficher",
-    empty: "Aucun article ne correspond à ce filtre.",
-    one: "article",
-    many: "articles",
-    featured: "À la une",
-    page: "Page",
-    of: "sur",
-    prev: "Précédent",
-    next: "Suivant",
-    less: "Moins",
   },
   footer: {
     privacy: "Confidentialité",
   },
   privacy: {
-    metaTitle: "Confidentialité",
     title: "Confidentialité",
     updated: "Dernière mise à jour : 30 juillet 2026",
     intro:
@@ -357,17 +303,16 @@ export const fr = {
       "Le site ne dépose aucun cookie publicitaire ni traceur tiers. Aucun bandeau de consentement n'est donc nécessaire.",
     analyticsTitle: "Mesure d'audience",
     analytics:
-      "La fréquentation est mesurée avec <strong>Takt</strong>, une solution d'analytics sans cookie et auto-hébergée. Aucun cookie ni identifiant n'est déposé sur votre appareil, et aucun suivi entre différents sites n'est possible.",
+      "La fréquentation est mesurée avec Takt, une solution d'analytics sans cookie et auto-hébergée. Aucun cookie ni identifiant n'est déposé sur votre appareil, et aucun suivi entre différents sites n'est possible.",
     ip:
       "Votre adresse IP sert uniquement, de façon transitoire, à déterminer le pays et à calculer un identifiant de visite anonyme (haché avec une clé renouvelée chaque jour), puis elle est immédiatement supprimée, jamais stockée. Le signal « Do Not Track » de votre navigateur est respecté.",
     rightsTitle: "Contact & droits",
     rights:
       "Pour toute question ou pour exercer vos droits (accès, rectification, effacement), écrivez-moi à",
-    back: "Retour à l'accueil",
   },
   profile: {
     title: "Développeur Full Stack",
-    subtitle:
-      "Je fais du backend, je ship du frontend, et je casse des trucs entre les deux",
+    description:
+      "Léo Sauvage, développeur full stack : TypeScript, Go, Rust, Svelte et systèmes distribués. Projets, parcours et blog.",
   },
 };

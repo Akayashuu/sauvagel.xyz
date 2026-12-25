@@ -228,6 +228,23 @@ export const en = {
         },
       },
       {
+        name: "Gewebe",
+        tagline: "HTML interfaces for Java, without a browser",
+        description:
+          "A Java library that lays out HTML and CSS, runs the JavaScript or TypeScript of the page and draws the result. No Chromium, no WebView. It makes images, and a Fabric mod turns pages into Minecraft screens.",
+        details: {
+          features: [
+            "Flex, grid, tables, sticky positioning, variables, calc(), :has(), transitions and @keyframes",
+            "Fields, selects, check boxes, dialogs, selection and clipboard",
+            "DOM, events, modules, promises and localStorage: Preact runs unmodified",
+            "Scripts run on Bun, in a process of their own",
+            "A core with no dependency at all, which draws on any surface",
+            "Fabric mod: screens and HUD written in a resource pack, read again with F5",
+            "Tested on Linux, Windows and macOS",
+          ],
+        },
+      },
+      {
         name: "ImageBank",
         tagline: "Local bank for generated images",
         description:

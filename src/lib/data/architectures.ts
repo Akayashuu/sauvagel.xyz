@@ -496,6 +496,58 @@ export const architectures: Record<string, Record<Locale, Architecture>> = {
     },
   })),
 
+  gewebe: bilingual((say) => ({
+    caption: say(
+      "Le cœur ne connaît ni Bun, ni Minecraft : les scripts entrent d'un côté, une surface de dessin se branche de l'autre.",
+      "The core knows neither Bun nor Minecraft: scripts come in on one side, a drawing surface plugs in on the other.",
+    ),
+    diagram: {
+      columns: [
+        {
+          title: say("La page", "The page"),
+          nodes: [
+            { id: "markup", label: "HTML", note: say("structure", "structure") },
+            { id: "sheet", label: "CSS", note: say("cascade, animations", "cascade, animations") },
+            { id: "code", label: "JS, TS, JSX", note: say("comportement", "behaviour") },
+          ],
+        },
+        {
+          title: say("Moteur", "Engine"),
+          nodes: [
+            { id: "core", label: "core", note: say("arbre, styles, mise en page, sans dépendance", "tree, styles, layout, no dependency"), accent: true },
+            { id: "script", label: "script", note: say("le DOM, côté Java", "the DOM, Java side") },
+            { id: "bun", label: "Bun", note: say("exécute les scripts", "runs the scripts") },
+          ],
+        },
+        {
+          title: say("Surfaces", "Surfaces"),
+          nodes: [
+            { id: "raster", label: "raster", note: say("une image, avec Java2D", "an image, with Java2D") },
+            { id: "fabric", label: "fabric", note: say("écrans et HUD de Minecraft", "Minecraft screens and HUD") },
+            { id: "canvas", label: say("La tienne", "Yours"), note: say("onze méthodes à écrire", "eleven methods to write") },
+          ],
+        },
+      ],
+      edges: [
+        { from: ["markup", "sheet"], to: "core" },
+        { from: "code", to: "bun" },
+        { from: "bun", to: "script", label: "JSON", mutual: true },
+        { from: "script", to: "core", mutual: true },
+        { from: "core", to: ["raster", "fabric", "canvas"] },
+      ],
+    },
+    journey: {
+      title: say("Un clic, pas à pas", "A click, step by step"),
+      steps: [
+        say("La vue cherche l'élément sous le pointeur, transformations comprises.", "The view finds the element under the pointer, transforms included."),
+        say("L'événement part vers Bun, qui appelle les écouteurs de la page.", "The event goes to Bun, which calls the listeners of the page."),
+        say("Le script modifie le DOM : chaque demande revient à Java, qui répond aussitôt.", "The script changes the DOM: each request comes back to Java, which answers at once."),
+        say("La page n'est remise en page que si quelque chose a changé.", "The page is laid out again only if something changed."),
+        say("La surface reçoit des formes, des mots et des images à dessiner.", "The surface receives shapes, words and pictures to draw."),
+      ],
+    },
+  })),
+
   imagebank: bilingual((say) => ({
     caption: say(
       "Trois portes, un seul service : la ligne de commande, l'API et le serveur MCP appellent la même bibliothèque, donc les mêmes règles.",

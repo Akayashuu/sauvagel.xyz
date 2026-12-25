@@ -4,20 +4,20 @@ Portfolio et blog de Léo Sauvage. Site statique prérendu, servi par Nginx sur 
 
 ## Stack
 
-- SvelteKit 2 et Svelte 5 (runes), TypeScript
-- Tailwind CSS 4, polices auto-hébergées (Space Grotesk, JetBrains Mono)
+- SvelteKit 3 et Svelte 5 (runes), TypeScript
+- CSS sans framework, une seule police auto-hébergée (Geist Mono)
 - `adapter-static` : tout le site est prérendu, aucun serveur applicatif en production
-- Leaflet (carte des villes, chargée à la demande) et Takt (mesure d'audience sans cookie)
+- 28 palettes reprises de [ii-themes](https://github.com/Akayashuu/ii-themes) (touche `T`), Takt pour la mesure d'audience sans cookie
 - Bun, ESLint, svelte-check
 
 ## Structure
 
 ```
-src/lib/data/      profil, projets, articles, icônes : la source de vérité du contenu
-src/lib/i18n/      traductions FR et EN (store), une clé par texte affiché
-src/lib/components/ composants de page (hero, sections, grille générative, corps d'article)
+src/lib/data/      profil, projets, articles, palettes : la source de vérité du contenu
+src/lib/i18n/      traductions FR et EN, choisies selon la langue du navigateur
+src/lib/components/ composants de page (trou noir, index des projets, schémas, corps d'article)
 src/routes/        pages prérendues, plus rss.xml et sitemap.xml générés depuis les données
-static/            polices, logos techno, captures, images Open Graph
+static/            police, captures, images Open Graph
 scripts/           génération des images Open Graph et des icônes (resvg requis)
 ```
 
@@ -39,32 +39,30 @@ bun run lint   # eslint
 bun run build  # build statique dans build/
 ```
 
-Les images Open Graph se régénèrent avec `bun scripts/generate-assets.mjs <dossier-de-travail>`,
-qui a besoin de `resvg` et des fichiers `.ttf` des deux polices dans ce dossier.
+Les images Open Graph se régénèrent avec `bun scripts/generate-assets.ts <dossier-de-travail>`,
+qui a besoin de `resvg` et de `geist-mono.ttf` dans ce dossier.
 
-## Intégration continue et déploiement
+La stack de l'accueil vient de `src/lib/data/stack.ts`. Après y avoir ajouté un outil,
+`bun scripts/generate-tech-icons.ts` régénère les icônes de `static/tech.svg`.
+
+## Intégration continue
 
 `.github/workflows/ci.yml` rejoue ESLint, svelte-check et le build sur chaque push et
-chaque pull request vers `master`. Sur un push vers `master`, un second job publie en
-production le `build/` produit par le premier : c'est donc exactement l'arborescence
-qui a passé la CI qui part en ligne, jamais une reconstruction.
+chaque pull request vers `master`. La CI ne publie rien.
 
-La publication passe par SSH avec une clé dédiée, stockée dans les secrets du dépôt
-(`DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_KNOWN_HOSTS`). Côté serveur la
-clé est enfermée dans une commande forcée : elle ouvre le compte système
-`deploy-sauvagel`, qui n'a ni shell ni redirection de ports et ne sait rien faire d'autre
-que `/usr/local/bin/sauvagel-publish`. Ce script lit une archive `tar.gz` sur son entrée
-standard, refuse celles où `index.html` manque, puis synchronise `/home/sauvagel.xyz/build`.
-Le Nginx d'entrée sert ce dossier en statique (monté en lecture seule) et proxifie
-`/_takt/` vers la collecte d'audience.
+## Déploiement
 
-Le job se termine en vérifiant que `https://sauvagel.xyz/` répond `200`.
-
-Pour republier à la main, sans passer par un commit :
+La mise en ligne est manuelle, depuis un poste qui a l'accès SSH au serveur :
 
 ```bash
-gh workflow run CI --ref master
+bun run build
+tar czf - -C build . | ssh <serveur> runuser -u deploy-sauvagel -- /usr/local/bin/sauvagel-publish
 ```
+
+`sauvagel-publish` refuse une archive sans `index.html`, puis synchronise
+`/home/sauvagel.xyz/build`. Il se lance toujours sous le compte `deploy-sauvagel` : des
+fichiers écrits en root bloqueraient la publication suivante. Le Nginx d'entrée sert ce
+dossier en lecture seule et proxifie `/_takt/` vers la collecte d'audience.
 
 ## Live
 

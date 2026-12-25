@@ -27,7 +27,7 @@
 
 	<div class="controls">
 		<button class="pick" aria-label="{$t.home.theme} {$theme.id}" onclick={wearNext}>
-			<span class:word={!home}>{$t.home.theme}</span>
+			<span class={{ word: !home }}>{$t.home.theme}</span>
 			{$theme.id}
 		</button>
 		<p class="soft hint">{$t.home.nextTheme}</p>

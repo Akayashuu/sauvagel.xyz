@@ -254,11 +254,11 @@
 					{#if node.group}
 						<text class="quiet" x={node.x} y={node.y - LINE * 1.5 + BASELINE}>{node.group}</text>
 					{/if}
-					<g class:accent={node.accent}>
+					<g class={{ accent: node.accent }}>
 						<rect x={node.x} y={node.y} width={NODE_W} height={node.height} />
 						{#each node.lines as line, index (index)}
 							<text
-								class:quiet={index > 0}
+								class={{ quiet: index > 0 }}
 								x={node.x + CH}
 								y={node.y + NODE_PAD + index * LINE + BASELINE}
 							>
@@ -271,7 +271,7 @@
 
 			{#each layout.wires as wire (wire.key)}
 				{#if wire.label}
-					<text class="name" class:across={wire.spot.anchor === 'middle'} x={wire.spot.x} y={wire.spot.y} text-anchor={wire.spot.anchor}>
+					<text class={['name', { across: wire.spot.anchor === 'middle' }]} x={wire.spot.x} y={wire.spot.y} text-anchor={wire.spot.anchor}>
 						{wire.label}
 					</text>
 				{/if}

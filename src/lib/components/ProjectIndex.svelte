@@ -27,8 +27,7 @@
 			{#each $t.projects.items as item, index (projectMeta[index].slug)}
 				<li>
 					<a
-						class="row"
-						class:selected={index === current}
+						class={['row', { selected: index === current }]}
 						href="/projects/{projectMeta[index].slug}"
 						onpointerenter={() => (current = index)}
 						onfocus={() => (current = index)}

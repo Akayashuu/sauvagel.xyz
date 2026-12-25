@@ -30,7 +30,7 @@ ${post.meta.tags.map((tag) => `      <category>${escape(tag)}</category>`).join(
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Léo Sauvage — Notes de terrain</title>
+    <title>Léo Sauvage, notes de terrain</title>
     <link>${SITE}/blog</link>
     <description>Réécritures, profils de performance et décisions qu'il a fallu défaire.</description>
     <language>fr-FR</language>
